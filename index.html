@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0A0F1F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مين الدخيل؟">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>مين الدخيل؟</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home" class="screen active">
+  <header class="hero">
+    <div class="logo"><iconify-icon icon="ph:detective-fill"></iconify-icon></div>
+    <h1>مين الدخيل؟</h1>
+    <p>لعبة الذكاء والخداع وكشف الدخيل!</p>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><h2><iconify-icon icon="ph:users-three-duotone"></iconify-icon>اللاعبون</h2><span class="badge" id="playerCount">0</span></div>
+    <div class="add-row">
+      <input id="nameInput" type="text" placeholder="اكتب اسم اللاعب" maxlength="16" autocomplete="off" enterkeyhint="done">
+      <button id="addBtn" class="btn primary" type="button"><iconify-icon icon="ph:user-plus-bold"></iconify-icon>إضافة</button>
+    </div>
+    <p id="nameError" class="error" role="alert"></p>
+    <ul id="playerList" class="players"></ul>
+    <p id="playerHint" class="hint">أضف 3 لاعبين على الأقل</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2><iconify-icon icon="ph:squares-four-duotone"></iconify-icon>المواضيع</h2><span class="badge" id="topicCount">0</span></div>
+    <div class="row-btns">
+      <button id="selAll" class="btn tiny ghost" type="button">تحديد الكل</button>
+      <button id="selNone" class="btn tiny ghost" type="button">إلغاء التحديد</button>
+    </div>
+    <div id="topicGrid" class="topics"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2><iconify-icon icon="ph:target-duotone"></iconify-icon>عدد الدخلاء</h2></div>
+    <div class="stepper">
+      <button id="impMinus" class="btn round" type="button" aria-label="أقل"><iconify-icon icon="ph:minus-bold"></iconify-icon></button>
+      <div class="imp-val"><b id="impVal">1</b><small id="impMax"></small></div>
+      <button id="impPlus" class="btn round" type="button" aria-label="أكثر"><iconify-icon icon="ph:plus-bold"></iconify-icon></button>
+    </div>
+  </section>
+
+  <button id="startBtn" class="btn big primary" type="button"><iconify-icon icon="ph:play-fill"></iconify-icon>ابدأ اللعبة</button>
+  <p id="startError" class="error center" role="alert"></p>
+</main>
+
+<main id="reveal" class="screen">
+  <div class="topbar">
+    <button id="revealHome" class="btn tiny ghost" type="button"><iconify-icon icon="ph:house-bold"></iconify-icon>الرئيسية</button>
+    <span id="progress" class="badge wide"></span>
+  </div>
+  <h2 id="turnTitle" class="turn"></h2>
+  <div id="card" class="card" role="button" aria-label="اضغط باستمرار على البطاقة لمعرفة كلمتك">
+    <div class="card-inner">
+      <div class="face front">
+        <iconify-icon class="front-ic" icon="ph:fingerprint-duotone"></iconify-icon>
+        <p>اضغط باستمرار على البطاقة لمعرفة كلمتك</p>
+      </div>
+      <div class="face back" id="secret" aria-live="polite">
+        <iconify-icon class="b-imp" icon="ph:detective-fill"></iconify-icon>
+        <small id="secLabel"></small>
+        <span id="secText"></span>
+      </div>
+    </div>
+  </div>
+  <button id="nextBtn" class="btn big primary" type="button"><span id="nextText">اللاعب التالي</span><iconify-icon icon="ph:arrow-left-bold"></iconify-icon></button>
+</main>
+
+<main id="done" class="screen">
+  <div class="center-box">
+    <div class="logo"><iconify-icon icon="ph:confetti-duotone"></iconify-icon></div>
+    <h2 class="big-title">انتهى توزيع الأدوار!</h2>
+    <p class="lead">الآن ابدأوا النقاش وحاولوا اكتشاف الدخيل!</p>
+    <button id="startRound" class="btn big primary" type="button"><iconify-icon icon="ph:play-fill"></iconify-icon>ابدأ الجولة</button>
+    <button id="redeal" class="btn big ghost" type="button"><iconify-icon icon="ph:shuffle-bold"></iconify-icon>إعادة توزيع الأدوار</button>
+    <button id="doneHome" class="link" type="button"><iconify-icon icon="ph:house-bold"></iconify-icon>العودة للرئيسية</button>
+  </div>
+</main>
+
+<main id="round" class="screen">
+  <div class="center-box">
+    <div class="logo"><iconify-icon icon="ph:chats-circle-duotone"></iconify-icon></div>
+    <h2 class="big-title">الجولة بدأت!</h2>
+    <p class="lead rules">كل لاعب يعطي تلميحاً عن الكلمة دون أن يكشفها مباشرة. حاولوا اكتشاف الدخيل قبل أن يعرف الكلمة!</p>
+    <button id="newRound" class="btn big primary" type="button"><iconify-icon icon="ph:shuffle-bold"></iconify-icon>جولة جديدة</button>
+    <button id="roundHome" class="btn big ghost" type="button"><iconify-icon icon="ph:house-bold"></iconify-icon>العودة للرئيسية</button>
+  </div>
+</main>
+
+<div id="countdown" class="overlay" hidden><span id="count">3</span></div>
+
+<div id="confirm" class="overlay" hidden>
+  <div class="dialog">
+    <iconify-icon class="dlg-ic" icon="ph:warning-circle-bold"></iconify-icon>
+    <p id="confirmMsg"></p>
+    <div class="row-btns">
+      <button id="confirmOk" class="btn primary" type="button"></button>
+      <button id="confirmNo" class="btn ghost" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div id="installModal" class="overlay" hidden>
+  <div class="dialog">
+    <iconify-icon class="dlg-ic" icon="ph:device-mobile-duotone"></iconify-icon>
+    <h3>ثبّت اللعبة على هاتفك</h3>
+    <p id="installText">العبها بدون إنترنت في أي وقت، مثل أي تطبيق عادي.</p>
+    <div class="row-btns">
+      <button id="installYes" class="btn primary" type="button">تثبيت</button>
+      <button id="installNo" class="btn ghost" type="button">لا، شكراً</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/iconify-icon.min.js"></script>
+<script src="vendor/icons.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
